@@ -6,56 +6,88 @@
 <title>Send your resume | HFORGE Solutions</title>
 <meta name="description" content="Share your resume with HFORGE Solutions. We match you with openings in IT, engineering, manufacturing and more.">
 <style>
-:root{--teal:#0E9F94;--teal-d:#0A766E;--ink:#10201F;--mute:#5B6E6C;--bg:#F3F8F7;--card:#fff;--line:#D5E3E1;--err:#B3261E}
-@media (prefers-color-scheme:dark){:root{--ink:#EAF4F3;--mute:#9BB3B0;--bg:#0B1514;--card:#112220;--line:#24403D;--teal:#22BFB2;--teal-d:#15867D;--err:#FF8A80}}
+:root{--teal:#12A89B;--teal-d:#0B7A70;--deep:#06211F;--ink:#0F1F1E;--mute:#5E7270;--line:#D7E5E3;--err:#B3261E}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
-.wrap{max-width:1000px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:32px;grid-template-columns:1fr 1fr;align-items:center;min-height:100vh}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:.3px;margin-bottom:28px}
-.logo{width:42px;height:42px;background:var(--teal);color:#fff;border-radius:8px;display:grid;place-items:center;font-size:1.5rem;font-weight:900;font-style:italic}
-h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:0 0 16px;font-weight:800}
-.lead{color:var(--mute);font-size:1.1rem;max-width:34ch;margin:0 0 22px}
-.fields{display:flex;flex-wrap:wrap;gap:8px}
-.tag{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px;font-size:.88rem}
-form{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:12px;padding:26px;box-shadow:0 12px 40px rgba(14,159,148,.12)}
-label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
-label:first-of-type{margin-top:0}
-input,select{width:100%;padding:11px 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
-input:focus,select:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
-input[type=file]{padding:9px;cursor:pointer}
-.hint{font-size:.8rem;color:var(--mute);margin-top:5px}
-button{width:100%;margin-top:20px;padding:14px;font:inherit;font-weight:700;font-size:1.02rem;color:#fff;background:var(--teal-d);border:0;border-radius:8px;cursor:pointer}
-button:hover{background:var(--teal)}
+html,body{margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#EEF5F4;line-height:1.5}
+.page{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.hero{position:relative;overflow:hidden;color:#fff;padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:36px;
+  background:radial-gradient(900px 500px at 0% 0%,#0E5A53 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#0B7A70 0%,transparent 55%),var(--deep)}
+.hero::before{content:"H";position:absolute;right:-40px;bottom:-150px;font-size:520px;font-weight:900;font-style:italic;line-height:1;color:rgba(18,168,155,.14);pointer-events:none}
+.hero>*{position:relative}
+.logo-chip{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:10px 16px;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.logo-chip img{height:44px;width:auto;display:block}
+.logo-chip .fb{display:none;align-items:center;gap:10px;font-weight:800;color:#111;font-size:1.15rem}
+.logo-chip .fb b{width:40px;height:40px;border-radius:8px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:1.5rem;font-style:italic}
+.logo-chip.nologo img{display:none}.logo-chip.nologo .fb{display:flex}
+h1{font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.5px}
+.lead{font-size:1.1rem;color:#BFE3DF;max-width:36ch;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start;color:#E2F4F2}
+.steps .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;color:#fff}
+.steps span{font-size:.92rem;color:#A9D3CF}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags i{font-style:normal;font-size:.85rem;border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;color:#D6EFEC}
+.formside{display:flex;align-items:center;justify-content:center;padding:40px 28px}
+form{width:100%;max-width:470px;background:#fff;border-radius:16px;padding:32px 30px;box-shadow:0 20px 60px rgba(6,33,31,.15);border-top:6px solid var(--teal)}
+form h2{margin:0 0 4px;font-size:1.5rem}
+form .sub{margin:0 0 20px;color:var(--mute);font-size:.95rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
+input,select{width:100%;padding:12px;font:inherit;color:var(--ink);background:#F6FAF9;border:1px solid var(--line);border-radius:9px}
+input:focus,select:focus,button:focus-visible,.drop:focus-within{outline:3px solid var(--teal);outline-offset:1px}
+.drop{margin-top:2px;border:2px dashed #9CCFC9;background:#F1FAF9;border-radius:12px;padding:18px;text-align:center;cursor:pointer;position:relative;transition:background .15s}
+.drop:hover{background:#E3F5F2}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop strong{color:var(--teal-d)}
+.drop small{display:block;color:var(--mute);margin-top:2px}
+#fname{margin-top:8px;font-weight:600;color:var(--teal-d);word-break:break-all}
+button{width:100%;margin-top:22px;padding:15px;font:inherit;font-weight:700;font-size:1.05rem;color:#fff;background:linear-gradient(135deg,var(--teal),var(--teal-d));border:0;border-radius:10px;cursor:pointer;box-shadow:0 8px 20px rgba(18,168,155,.35)}
+button:hover{filter:brightness(1.08)}
 button:disabled{opacity:.6;cursor:wait}
-.msg{margin-top:14px;font-weight:600;min-height:1.4em}
+.msg{margin-top:12px;font-weight:600;min-height:1.3em;font-size:.92rem}
 .msg.err{color:var(--err)}
-.done{text-align:center;padding:30px 6px}
-.done .tick{width:60px;height:60px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:1.9rem;margin:0 auto 14px}
+.priv{margin:14px 0 0;font-size:.78rem;color:var(--mute);text-align:center}
+.done{text-align:center;padding:36px 6px}
+.done .tick{width:68px;height:68px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:2.1rem;margin:0 auto 14px}
 .hp{position:absolute;left:-9999px}
-footer{grid-column:1/-1;color:var(--mute);font-size:.82rem;text-align:center}
-@media(max-width:780px){.wrap{grid-template-columns:1fr;min-height:0}}
+@media(max-width:860px){.page{grid-template-columns:1fr}.hero{padding:30px 24px;gap:24px}.steps,.tags{display:none}.hero::before{font-size:300px;bottom:-90px}.formside{padding:24px 16px 40px;margin-top:-10px}.row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.done .tick{animation:pop .4s ease-out}@keyframes pop{from{transform:scale(.4);opacity:0}}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <section>
-    <div class="brand"><span class="logo" aria-hidden="true">H</span>HFORGE Solutions</div>
-    <h1>Drop your resume. We'll do the rest.</h1>
-    <p class="lead">One form, one file, about a minute. When a role fits you, we call you.</p>
-    <div class="fields">
-      <span class="tag">IT</span><span class="tag">Non-IT</span><span class="tag">Engineering</span><span class="tag">Manufacturing</span><span class="tag">HR &amp; Admin</span><span class="tag">Sales</span>
+<div class="page">
+  <section class="hero">
+    <div class="logo-chip" id="chip">
+      <img src="logo.png" alt="HFORGE Solutions" onerror="document.getElementById('chip').classList.add('nologo')">
+      <span class="fb"><b>H</b>HFORGE Solutions</span>
     </div>
+    <div>
+      <h1>Your next job starts with one upload.</h1>
+      <p class="lead">Send your resume to HFORGE Solutions. No account, no long forms.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Upload your resume</b><span>PDF or Word, takes under a minute</span></div></li>
+      <li><span class="n">2</span><div><b>We match you</b><span>Our team checks it against open roles</span></div></li>
+      <li><span class="n">3</span><div><b>We call you</b><span>When a role fits, you hear from us</span></div></li>
+    </ol>
+    <div class="tags"><i>IT</i><i>Non-IT</i><i>Engineering</i><i>Manufacturing</i><i>HR &amp; Admin</i><i>Sales</i></div>
   </section>
 
-  <section>
-    <form id="f" novalidate>
+  <section class="formside">
+    <form id="f" method="POST" action="https://formsubmit.co/parthhshukla24@gmail.com" enctype="multipart/form-data" novalidate>
       <div id="formBody">
+        <h2>Send your resume</h2>
+        <p class="sub">Fill in your details and attach your CV.</p>
+
         <label for="name">Full name</label>
         <input id="name" name="Name" autocomplete="name" required>
 
-        <label for="phone">Phone / WhatsApp</label>
-        <input id="phone" name="Phone" type="tel" autocomplete="tel" required>
+        <div class="row">
+          <div><label for="phone">Phone / WhatsApp</label><input id="phone" name="Phone" type="tel" autocomplete="tel" required></div>
+          <div><label for="city">Current city</label><input id="city" name="City" autocomplete="address-level2"></div>
+        </div>
 
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
@@ -65,48 +97,43 @@ footer{grid-column:1/-1;color:var(--mute);font-size:.82rem;text-align:center}
           <option>IT</option><option>Non-IT</option><option>Engineering</option><option>Manufacturing</option><option>HR / Admin</option><option>Sales / Marketing</option><option>Accounts / Finance</option><option>Other</option>
         </select>
 
-        <label for="city">Current city</label>
-        <input id="city" name="City" autocomplete="address-level2">
-
         <label for="resume">Resume</label>
-        <input id="resume" name="attachment" type="file" accept=".pdf,.doc,.docx" required>
-        <div class="hint">PDF or Word, up to 5 MB.</div>
+        <div class="drop">
+          <input id="resume" name="attachment" type="file" accept=".pdf,.doc,.docx" required>
+          <strong>Tap to choose your resume</strong>
+          <small>PDF or Word, up to 5 MB</small>
+        </div>
+        <div id="fname"></div>
 
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="New resume received | HFORGE Solutions">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://hforgecareers.vercel.app/?sent=1">
 
         <button id="btn" type="submit">Send my resume</button>
         <div id="msg" class="msg" role="status" aria-live="polite"></div>
+        <p class="priv">We only use your details to match you with jobs.</p>
       </div>
     </form>
   </section>
-  <footer>&copy; HFORGE Solutions. We only use your details to match you with jobs.</footer>
-</main>
+</div>
 
 <script>
 (function(){
-  var TO = "parthhshukla24@gmail.com"; // resumes arrive here
-  var f = document.getElementById("f"), msg = document.getElementById("msg"), btn = document.getElementById("btn");
-  function say(t, bad){ msg.textContent = t; msg.className = "msg" + (bad ? " err" : ""); }
-  f.addEventListener("submit", function(e){
-    e.preventDefault();
-    var file = document.getElementById("resume").files[0];
-    if(!f.name.value.trim() || !f.phone.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value)) return say("Please fill in your name, phone and a valid email.", true);
-    if(!file) return say("Please attach your resume.", true);
-    if(file.size > 5*1024*1024) return say("That file is over 5 MB. Please upload a smaller one.", true);
-    btn.disabled = true; btn.textContent = "Sending..."; say("");
-    fetch("https://formsubmit.co/ajax/" + TO, {method:"POST", body:new FormData(f), headers:{Accept:"application/json"}})
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if(String(d.success) !== "true") throw new Error(d.message || "fail");
-        document.getElementById("formBody").innerHTML = '<div class="done"><div class="tick">&#10003;</div><h2>Resume received</h2><p>Thank you! Our team will contact you if a role matches your profile.</p></div>';
-      })
-      .catch(function(){
-        btn.disabled = false; btn.textContent = "Send my resume";
-        say("Could not send right now. Please try again in a minute.", true);
-      });
+  var f=document.getElementById("f"),msg=document.getElementById("msg"),btn=document.getElementById("btn"),inp=document.getElementById("resume");
+  function say(t,bad){msg.textContent=t;msg.className="msg"+(bad?" err":"");}
+  if(location.search.indexOf("sent=1")>-1){
+    document.getElementById("formBody").innerHTML='<div class="done"><div class="tick">&#10003;</div><h2>Resume received</h2><p>Thank you! Our team will contact you if a role matches your profile.</p></div>';
+    return;
+  }
+  inp.addEventListener("change",function(){document.getElementById("fname").textContent=inp.files[0]?inp.files[0].name:"";});
+  f.addEventListener("submit",function(e){
+    var file=inp.files[0];
+    if(!f.name.value.trim()||!f.phone.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){e.preventDefault();return say("Please fill in your name, phone and a valid email.",true);}
+    if(!file){e.preventDefault();return say("Please attach your resume.",true);}
+    if(file.size>5*1024*1024){e.preventDefault();return say("That file is over 5 MB. Please upload a smaller one.",true);}
+    btn.disabled=true;btn.textContent="Sending...";
   });
 })();
 </script>

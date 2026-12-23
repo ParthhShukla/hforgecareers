@@ -30,9 +30,12 @@ h1{font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:1.05;margin:0 0 16px;font-we
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags i{font-style:normal;font-size:.85rem;border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:99px;color:#D6EFEC}
 .formside{display:flex;align-items:center;justify-content:center;padding:40px 28px}
-form{width:100%;max-width:470px;background:#fff;border-radius:16px;padding:32px 30px;box-shadow:0 20px 60px rgba(6,33,31,.15);border-top:6px solid var(--teal)}
+form{width:100%;max-width:520px;background:#fff;border-radius:16px;padding:32px 30px;box-shadow:0 20px 60px rgba(6,33,31,.15);border-top:6px solid var(--teal)}
 form h2{margin:0 0 4px;font-size:1.5rem}
 form .sub{margin:0 0 20px;color:var(--mute);font-size:.95rem}
+h3{margin:22px 0 -4px;font-size:.95rem;color:var(--teal-d);border-bottom:1px solid var(--line);padding-bottom:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.85rem;margin-top:16px;color:var(--mute)}
+.chk input{width:auto;margin-top:3px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 6px}
 input,select{width:100%;padding:12px;font:inherit;color:var(--ink);background:#F6FAF9;border:1px solid var(--line);border-radius:9px}
@@ -76,28 +79,48 @@ button:disabled{opacity:.6;cursor:wait}
   </section>
 
   <section class="formside">
-    <form id="f" method="POST" action="https://formsubmit.co/parthhshukla24@gmail.com" enctype="multipart/form-data" novalidate>
+    <form id="f">
       <div id="formBody">
         <h2>Send your resume</h2>
-        <p class="sub">Fill in your details and attach your CV.</p>
+        <p class="sub">Takes about 2 minutes. Fields marked * are needed.</p>
 
-        <label for="name">Full name</label>
-        <input id="name" name="Name" autocomplete="name" required>
-
+        <h3>About you</h3>
+        <label for="name">Full name *</label>
+        <input id="name" name="name" autocomplete="name" required>
         <div class="row">
-          <div><label for="phone">Phone / WhatsApp</label><input id="phone" name="Phone" type="tel" autocomplete="tel" required></div>
-          <div><label for="city">Current city</label><input id="city" name="City" autocomplete="address-level2"></div>
+          <div><label for="phone">Phone / WhatsApp *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+          <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div><label for="location">Current location *</label><input id="location" name="location" placeholder="City, State" autocomplete="address-level2" required></div>
+          <div><label for="relocate">Open to relocate? *</label><select id="relocate" name="relocate" required><option value="" disabled selected>Select</option><option>Yes</option><option>No</option><option>Within Gujarat only</option></select></div>
         </div>
 
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
+        <h3>Work</h3>
+        <div class="row">
+          <div><label for="role">Role you want *</label><select id="role" name="role" required><option value="" disabled selected>Select</option><option>IT / Software</option><option>Non-IT</option><option>Engineering</option><option>Manufacturing / Production</option><option>HR / Admin</option><option>Sales / Marketing</option><option>Accounts / Finance</option><option>Operations / Logistics</option><option>Other</option></select></div>
+          <div><label for="experience">Total experience *</label><select id="experience" name="experience" required><option value="" disabled selected>Select</option><option>Fresher</option><option>Less than 1 year</option><option>1-2 years</option><option>2-5 years</option><option>5-8 years</option><option>8-12 years</option><option>12+ years</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="company">Current company</label><input id="company" name="company" placeholder="Leave blank if fresher" autocomplete="organization"></div>
+          <div><label for="designation">Current designation</label><input id="designation" name="designation" autocomplete="organization-title"></div>
+        </div>
+        <label for="education">Highest education *</label>
+        <input id="education" name="education" placeholder="e.g. BBA, B.Tech (Mechanical), MBA-HR" required>
+        <label for="skills">Key skills</label>
+        <input id="skills" name="skills" placeholder="e.g. Excel, Tally, Java, CNC, Recruitment">
 
-        <label for="role">Role you're looking for</label>
-        <select id="role" name="Role">
-          <option>IT</option><option>Non-IT</option><option>Engineering</option><option>Manufacturing</option><option>HR / Admin</option><option>Sales / Marketing</option><option>Accounts / Finance</option><option>Other</option>
-        </select>
+        <h3>Expectations</h3>
+        <div class="row">
+          <div><label for="notice">Notice period *</label><select id="notice" name="notice" required><option value="" disabled selected>Select</option><option>Immediate</option><option>Within 15 days</option><option>30 days</option><option>45 days</option><option>60 days</option><option>90 days</option><option>Currently serving notice</option></select></div>
+          <div><label for="currentctc">Current salary (per month)</label><input id="currentctc" name="currentctc" placeholder="e.g. 25,000"></div>
+        </div>
+        <label for="expectedctc">Expected salary (per month) *</label>
+        <input id="expectedctc" name="expectedctc" placeholder="e.g. 35,000" required>
+        <label for="linkedin">LinkedIn profile link</label>
+        <input id="linkedin" name="linkedin" placeholder="Optional">
 
-        <label for="resume">Resume</label>
+        <label for="resume">Resume *</label>
         <div class="drop">
           <input id="resume" name="attachment" type="file" accept=".pdf,.doc,.docx" required>
           <strong>Tap to choose your resume</strong>
@@ -105,12 +128,9 @@ button:disabled{opacity:.6;cursor:wait}
         </div>
         <div id="fname"></div>
 
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input type="hidden" name="_subject" value="New resume received | HFORGE Solutions">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://hforgecareers.vercel.app/?sent=1">
+        <label class="chk"><input type="checkbox" id="consent" required> I agree that HFORGE Solutions may share my profile with hiring companies for suitable jobs. *</label>
 
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button id="btn" type="submit">Send my resume</button>
         <div id="msg" class="msg" role="status" aria-live="polite"></div>
         <p class="priv">We only use your details to match you with jobs.</p>
@@ -121,19 +141,31 @@ button:disabled{opacity:.6;cursor:wait}
 
 <script>
 (function(){
+  var SCRIPT_URL="https://script.google.com/macros/s/AKfycby5oU-uk8jXUvbnkRohhUtTPC9A1UamasiL27cX9v7Pgbe-NmuOEOiInbIU3r_sZu1AGg/exec";
   var f=document.getElementById("f"),msg=document.getElementById("msg"),btn=document.getElementById("btn"),inp=document.getElementById("resume");
+  var L=[["name","Name"],["phone","Phone"],["email","Email"],["location","Current location"],["relocate","Open to relocate"],["role","Role wanted"],["experience","Total experience"],["company","Current company"],["designation","Current designation"],["education","Education"],["skills","Key skills"],["notice","Notice period"],["currentctc","Current salary (per month)"],["expectedctc","Expected salary (per month)"],["linkedin","LinkedIn"]];
   function say(t,bad){msg.textContent=t;msg.className="msg"+(bad?" err":"");}
-  if(location.search.indexOf("sent=1")>-1){
-    document.getElementById("formBody").innerHTML='<div class="done"><div class="tick">&#10003;</div><h2>Resume received</h2><p>Thank you! Our team will contact you if a role matches your profile.</p></div>';
-    return;
-  }
+  function reset(){btn.disabled=false;btn.textContent="Send my resume";}
   inp.addEventListener("change",function(){document.getElementById("fname").textContent=inp.files[0]?inp.files[0].name:"";});
   f.addEventListener("submit",function(e){
+    e.preventDefault();
     var file=inp.files[0];
-    if(!f.name.value.trim()||!f.phone.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){e.preventDefault();return say("Please fill in your name, phone and a valid email.",true);}
-    if(!file){e.preventDefault();return say("Please attach your resume.",true);}
-    if(file.size>5*1024*1024){e.preventDefault();return say("That file is over 5 MB. Please upload a smaller one.",true);}
-    btn.disabled=true;btn.textContent="Sending...";
+    if(!file) return say("Please attach your resume.",true);
+    if(file.size>5*1024*1024) return say("That file is over 5 MB. Please upload a smaller one.",true);
+    btn.disabled=true;btn.textContent="Sending...";say("");
+    var r=new FileReader();
+    r.onload=function(){
+      var fields=L.map(function(p){return [p[1],f.elements[p[0]].value.trim()];});
+      var data={website:f.website.value,email:f.email.value,fields:fields,
+        fileName:file.name,fileType:file.type||"application/octet-stream",fileData:String(r.result).split(",")[1]};
+      fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)})
+      .then(function(){
+        document.getElementById("formBody").innerHTML='<div class="done"><div class="tick">&#10003;</div><h2>Resume received</h2><p>Thank you! Our team will contact you if a role matches your profile.</p></div>';
+      })
+      .catch(function(){reset();say("Could not send right now. Please try again in a minute.",true);});
+    };
+    r.onerror=function(){reset();say("Could not read that file. Please try another.",true);};
+    r.readAsDataURL(file);
   });
 })();
 </script>
